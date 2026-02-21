@@ -1,0 +1,22 @@
+berturk_final_model/
+__pycache__/
+*.zip
+*.safetensors
+# Large files
+berturk_final_model*
+*.bin
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.h5
+*.joblib
+*.pkl
+*.safetensors
+
+
+# Data
+*.csv
+*.parquet
+*.jsonl
+
