@@ -1,3 +1,11 @@
+# -*- coding: utf-8 -*-
+import sys
+if sys.platform == "win32":
+    try:
+        sys.stdout.reconfigure(encoding="utf-8")
+    except Exception:
+        pass
+
 import pandas as pd #Excel gibi tablo işlemleri için
 
 import difflib
@@ -18,12 +26,12 @@ positive_keywords = [
 "gap bıraktı yukarı",
 "trend yukarı döndü",
 "hacim geldi", "destekten döndü",
-"alıcı baskın", "kademeler dolu",
+"alıcı baskın", "kademeler dolu", "altın haç",
 "fiyatlama başlıyor", "stop patlattı yukarı",
 "direnci geçti",
 "boğa", "bullish", "altın haç", "golden cross", "to the moon", "pump", 
 "tavan", "yeşil", "kâr", "kar zamanı", "sıçrama", "destek buldu", "direnç kırdı",
-"momentum", "uçuyor", "uzun vade al tut", "al", "tut", "topluyor", "yukarı yönlü", "long", "güvenli liman","iyimser algı", "olumlu","pozitif", "artış" , "altın" , "ideal", "aldım", "güvenli" ,
+"momentum", "uçuyor", "uzun vade al tut", "al", "tut", "topluyor", "yukarı yönlü", "long", "güvenli liman","iyimser algı", "olumlu","pozitif", "artış", "ideal", "aldım", "güvenli",
 "kaçırmayın", "lider", "iyileşiyor", "stabil", "lehimize", 
 "perakende lideri", "patlar", "canlanıyor", "çok iyi", 
 "sağlam oyuncu", "cazip", "kazandırıyor", "düşük maliyetli",
@@ -39,7 +47,11 @@ positive_keywords = [
 "senaryo iyi", "tahmin iyi", "haber iyi", "veri iyi",
 "çok olumlu", "çok güçlü", "çok iyi", "çok yüksek", "çok başarılı",
 "rekor yüksek", "tarihi yüksek", "çok yüksek", "aşırı yüksek","beklentinin üstünde", "tahminlerin üstünde", "öngörülenden iyi","iyi gidiyor", "yükseliş devam", "kazanç sürüyor", "momentum devam", "tam hedefte", "beklentilere uygun", "tahminler doğru",
-
+"büyümeye devam", "büyümeye devam ediyor", "devam ediyor", "güven verir", "güven veriyor", "destek bulabilir", "destek buluyor",
+"ivme kazanabilir", "ivme kazanıyor", "potansiyel sunuyor", "potansiyel var", "cazip kalıyor", "güçlü sipariş akışı",
+"sermaye yapısıyla güvenli", "nakit makinesi", "nakit pozisyonu güçlü", "istikrarlı büyüme", "değer yaratabilir",
+"karlılığını desteklemeye", "toparlanma var", "toparlanma sürecine", "reklam gelirleri toparlandı", "primer potansiyeli",
+"prim potansiyeli", "iskonto fırsatı", "iskontolu", "kriz dinlemiyor", "dinlemiyor büyümeye",
 ]
 
 
@@ -70,7 +82,13 @@ negative_keywords = [
 "kontrolsüz", "yapamıyorlar", "belirsizlik", "girmem", "siparişler azaldı",
 "operasyonel sorunlar", "rekabet sert", "maliyet baskısı", 
 "talep düşük", "kar marjları eriyor", "fiyatlama yapamıyor",
-"tüketim düşüyor", "harcamalar düşüyor", "durgun piyasa", "zarar ediyor" "büyüme yok"
+"tüketim düşüyor", "harcamalar düşüyor", "durgun piyasa", "zarar ediyor", "büyüme yok",
+"marj daralır", "marj daralabilir", "marj sıkışır", "marj kaybı", "marjları zayıflatabilir",
+"baskı görebilir", "baskılanabilir", "baskı artar", "risk artar", "talep zayıflığı",
+"getiri gelmezse", "bekleneni vermezse", "momentum kaybeder", "güven kaybı", "yatırımcıyı yordu",
+"hikaye eksikliği", "değerleme şişmiş", "çarpan çok yüksek", "aşırı değerli", "çok pahalı",
+"daralma yaşanabilir", "talep daralırsa", "talep daralırsa marj", "sert düzeltme", "sert satış", "sert geri çekilir", "dalgalanabilir",
+"hassas kalmaya", "hassas kalıyor", "zorlanabilir", "zedelenir", "bozulursa", "enerji maliyetleri yükselirse", "maliyet artışı marjları",
 ]
 
 neutral_keywords = [
@@ -87,12 +105,24 @@ neutral_keywords = [
 "destek/direnç seviyelerine bakıyorum", "grafiği inceliyorum",
 "endeksin yönü önemli",
 "konsolide oluyor",
-"izliyorum", "haber bekliyorum"
+"izliyorum", "haber bekliyorum",
 "pozisyon almadım", "bekle gör", "yan yatmış", "kararsızım", 
 "analiz zor", "fena değil ama", "beklemiyorum", "şu aşamada",
 "normal seyrinde", "bekleyip göreceğiz", "yavaş", "beklemedeyim",
-"ne yukarı ne aşağı", "olağanüstü bir şey yok", "sıkıcı yatırım"
-
+"ne yukarı ne aşağı", "olağanüstü bir şey yok", "sıkıcı yatırım",
+"dengelenmeye", "belirleyici olacak", "gibi görünüyor", "yön için",
+"mevcut seviyelerde", "belirleyici olacak gibi", "bekleyip görmek",
+"gorunuyor", "görünüyor", "olacak gibi", "belirleyici", "seviyelerde",
+"küresel", "petrol fiyatları", "talep ve", "yön için", "izlemek",
+"değerlendirmek", "net değil", "henüz", "şimdilik", "yakından",
+"durum", "tablo", "görünüm", "beklenti", "izlenmeli", "takip",
+"yon icin", "kuresel", "mevcut", "calisiyor", "olacak", "belirleyici olacak",
+"dengeli", "paralel", "fakat", "ama sınırlı", "sınırlı", "bağlı hareket", "bağlı",
+"netleşmeden", "netleşmeli", "katalizör bekleniyor", "sınırlı hareket", "hareket alanı",
+"yansıtıyor", "yansıtmış", "fiyatlama yansıtıyor", "zaten yansıtıyor",
+"dalgalı seyir", "dalgalı", "seyir", "sürdürebilir", "bağlı olarak", "net yön",
+"net yön için", "global talep", "global", "fiyatlarına bağlı", "çelik fiyatları",
+"yön için önemli", "talep önemli", "dalgali", "bagli olarak", "surdurebilir", "bagli"
 ]
 
 pozitif_yorumlar = [
@@ -237,24 +267,48 @@ class GelistirilmisBorsaDuyguAnalizi:
 
         return toplam_skor, bulunan_ifadeler
     
+    def _ancak_bol(self, metin):
+        """ancak, fakat, ama ile bol - ikinci parca genelde ana mesaji tasir"""
+        import re
+        metin_lower = metin.lower()
+        for ayirici in [" ancak ", " fakat ", " ama ", " olsa da ", " olmasına rağmen "]:
+            if ayirici in metin_lower:
+                parcalar = re.split(ayirici, metin_lower, maxsplit=1)
+                if len(parcalar) == 2:
+                    return parcalar[0].strip(), parcalar[1].strip()
+        return None, None
+
     def siniflandir(self, yorum, detayli=False):
-        poz_skor, poz_ifadeler = self.kelime_ifade_say (yorum, self.positive_keywords)
-        neg_skor, neg_ifadeler = self.kelime_ifade_say (yorum, self.negative_keywords)
+        oncesi, sonrasi = self._ancak_bol(yorum)
 
-        
-        notr_skor , notr_ifadeler = self.kelime_ifade_say(yorum, self.neutral_keywords)
+        if oncesi and sonrasi:
+            # ancak/fakat/ama var: sonrasi (ana mesaj) 2x agirlikli
+            p1, pf1 = self.kelime_ifade_say(oncesi, self.positive_keywords)
+            n1, nf1 = self.kelime_ifade_say(oncesi, self.negative_keywords)
+            p2, pf2 = self.kelime_ifade_say(sonrasi, self.positive_keywords)
+            n2, nf2 = self.kelime_ifade_say(sonrasi, self.negative_keywords)
+            poz_skor = p1 + 2 * p2
+            neg_skor = n1 + 2 * n2
+            notr_skor, notr_ifadeler = self.kelime_ifade_say(yorum, self.neutral_keywords)
+            poz_ifadeler = pf1 + pf2
+            neg_ifadeler = nf1 + nf2
+        else:
+            poz_skor, poz_ifadeler = self.kelime_ifade_say(yorum, self.positive_keywords)
+            neg_skor, neg_ifadeler = self.kelime_ifade_say(yorum, self.negative_keywords)
+            notr_skor, notr_ifadeler = self.kelime_ifade_say(yorum, self.neutral_keywords)
 
-        if poz_skor == 0 and neg_skor ==0:
+        # Baskin sinyal kazansin: poz/neg netse onu ver, nötr baskinsa nötr
+        fark = abs(poz_skor - neg_skor)
+        if poz_skor == 0 and neg_skor == 0:
             sinif = "nötr"
         elif poz_skor > neg_skor and poz_skor >= notr_skor:
             sinif = "pozitif"
         elif neg_skor > poz_skor and neg_skor >= notr_skor:
-            sinif = "negatif" 
-        elif poz_skor == neg_skor:
-            if notr_skor > 0:
-                sinif= "nötr"
-            else:
-                sinif = "nötr"
+            sinif = "negatif"
+        elif notr_skor >= poz_skor and notr_skor >= neg_skor and notr_skor > 0:
+            sinif = "nötr"   # Nötr baskın (analitik cümle)
+        elif fark <= 2:
+            sinif = "nötr"   # Berabere
         else:
             sinif = "nötr"
             
@@ -334,53 +388,51 @@ class FineriaSkoru:
         else: 
             return "Zayif"
         
-print("Fineria Analizi")
+if __name__ == "__main__":
+    print("Fineria Analizi")
 
-model = GelistirilmisBorsaDuyguAnalizi()
-df_sonuc = model.veri_seti_analiz(df)
+    model = GelistirilmisBorsaDuyguAnalizi()
+    df_sonuc = model.veri_seti_analiz(df)
 
-dogruluk = (df_sonuc["etiket"]== df_sonuc["tahmin"]).sum() / len (df_sonuc) * 100
+    dogruluk = (df_sonuc["etiket"] == df_sonuc["tahmin"]).sum() / len(df_sonuc) * 100
 
-fineria = FineriaSkoru(df["yorum"].tolist())
-sonuc = fineria.hesapla_skor()
+    fineria = FineriaSkoru(df["yorum"].tolist())
+    sonuc = fineria.hesapla_skor()
 
-print("="*60)
-print("FİNERİA SKOR ANALİZİ")
-print("="*60)
-print(f"Fineria Skoru: {sonuc['fineria_skoru']}/100")
-print(f"Pozitif Yorumlar: {sonuc['pozitif_sayisi']}")
-print(f"Negatif Yorumlar: {sonuc['negatif_sayisi']}")
-print(f"Nötr Yorumlar: {sonuc['notr_sayisi']}")
-print(f"Toplam Yorum: {sonuc['toplam_yorum']}")
-print(f"Sinyal: {sonuc['sinyal']}")
-print(f"Sinyal Gücü: {sonuc['guc']}")
-print(f"✓ Model Doğruluğu: {dogruluk:.1f}%")
-print("="*60)
+    print("="*60)
+    print("FİNERİA SKOR ANALİZİ")
+    print("="*60)
+    print(f"Fineria Skoru: {sonuc['fineria_skoru']}/100")
+    print(f"Pozitif Yorumlar: {sonuc['pozitif_sayisi']}")
+    print(f"Negatif Yorumlar: {sonuc['negatif_sayisi']}")
+    print(f"Nötr Yorumlar: {sonuc['notr_sayisi']}")
+    print(f"Toplam Yorum: {sonuc['toplam_yorum']}")
+    print(f"Sinyal: {sonuc['sinyal']}")
+    print(f"Sinyal Gücü: {sonuc['guc']}")
+    print(f"Model Dogrulugu: {dogruluk:.1f}%")
+    print("="*60)
 
-print ("\n --- Hatalı tahminler (varsa) --")
-hatalar = df_sonuc[df_sonuc["etiket"] != df_sonuc ["tahmin"]]
+    print("\n --- Hatalı tahminler (varsa) --")
+    hatalar = df_sonuc[df_sonuc["etiket"] != df_sonuc["tahmin"]]
 
-if not hatalar.empty:
-    for i, row in hatalar.iterrows ():
-        print(f"Yorum: {row['yorum'][:50]}... | Gerçek: {row['etiket']} | tahmin: {row['tahmin']}")
-else:
-    print("Hata yok")
-# ---- ADIM 6: Detaylı Örnek Göster ----
-print("\n DETAYLI ANALİZ ÖRNEĞİ:\n")
+    if not hatalar.empty:
+        for i, row in hatalar.iterrows():
+            print(f"Yorum: {row['yorum'][:50]}... | Gerçek: {row['etiket']} | tahmin: {row['tahmin']}")
+    else:
+        print("Hata yok")
+    print("\n DETAYLI ANALİZ ÖRNEĞİ:\n")
 
-ornek_yorum = "#ASELSAN ralli başladı, roket gibi uçuyor! Tavan görecek"
-print(f"Yorum: {ornek_yorum}\n")
+    ornek_yorum = "#ASELSAN ralli başladı, roket gibi uçuyor! Tavan görecek"
+    print(f"Yorum: {ornek_yorum}\n")
 
-# Detaylı analiz yap
-detay = model.siniflandir(ornek_yorum, detayli=True)
+    detay = model.siniflandir(ornek_yorum, detayli=True)
 
-print(f"Sınıf: {detay['sinif'].upper()}")
-print(f"Pozitif Skor: {detay['pozitif_skor']}")
-print(f"Negatif Skor: {detay['negatif_skor']}")
-print(f"Nötr Skor: {detay['notr_skor']}")
-0
-print(f"\nBulunan Pozitif İfadeler:")
-for ifade, puan in detay['pozitif_ifadeler']:
-    print(f"'{ifade}' → {puan} puan")
+    print(f"Sınıf: {detay['sinif'].upper()}")
+    print(f"Pozitif Skor: {detay['pozitif_skor']}")
+    print(f"Negatif Skor: {detay['negatif_skor']}")
+    print(f"Nötr Skor: {detay['notr_skor']}")
+    print(f"\nBulunan Pozitif İfadeler:")
+    for ifade, puan in detay['pozitif_ifadeler']:
+        print(f"'{ifade}' -> {puan} puan")
 
-print("\nProgram başarıyla tamamlandı!")
+    print("\nProgram başarıyla tamamlandı!")

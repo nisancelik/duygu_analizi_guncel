@@ -1,0 +1,6 @@
+torch
+transformers
+pandas
+langdetect
+numpy
+matplotlib

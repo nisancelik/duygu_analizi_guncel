@@ -12,9 +12,10 @@ class BERTurkDuyguAnalizi:
         self.model.to(self.device)
         self.model.eval()
         
-        self.label_map = {0: "negatif", 1: "nötr", 2: "pozitif"}
+        # DOĞRU ETİKET HARİTASI
+        self.label_map = {0: "pozitif", 1: "negatif", 2: "nötr"}
         
-        print(" BERTurk modeli hazır!")
+        print("✅ BERTurk modeli hazır!")
     
     def tahmin_yap(self, yorum):
         inputs = self.tokenizer(
@@ -36,9 +37,9 @@ class BERTurkDuyguAnalizi:
             "sinif": self.label_map[pred_class],
             "guven": round(confidence * 100, 2),
             "olasiliklar": {
-                "negatif": round(probs[0][0].item() * 100, 2),
-                "nötr": round(probs[0][1].item() * 100, 2),
-                "pozitif": round(probs[0][2].item() * 100, 2)
+                "pozitif": round(probs[0][0].item() * 100, 2),
+                "negatif": round(probs[0][1].item() * 100, 2),
+                "nötr": round(probs[0][2].item() * 100, 2)
             }
         }
 
@@ -58,8 +59,8 @@ if __name__ == "__main__":
     
     for yorum in test_yorumlar:
         sonuc = berturk.tahmin_yap(yorum)
-        print(f"\n Yorum: {yorum}")
-        print(f" Sınıf: {sonuc['sinif'].upper()}")
-        print(f"Güven: %{sonuc['guven']}")
+        print(f"\n📝 Yorum: {yorum}")
+        print(f"✅ Sınıf: {sonuc['sinif'].upper()}")
+        print(f"📊 Güven: %{sonuc['guven']}")
     
     print("\n" + "="*60)

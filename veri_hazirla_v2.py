@@ -132,7 +132,7 @@ pozitif_yorumlar = [
     "EREGL global çelik toparlanmasıyla hareket edebilir",
     "ARCLK dönüşüm sürecinde sabır isteyen ama potansiyelli",
     "SISE global büyüme hikayesi yazıyor",
-    "FROTO ihracat liderliği ile güven veriyor"
+    "FROTO ihracat liderliği ile güven veriyor",
     "THYAO kargo gelirleri güçlü kalmaya devam ediyor bu fiyatlar uzun vadede değer sunuyor",
     "ASELS yeni savunma ihaleleriyle sipariş defterini büyütüyor orta vadede potansiyel yüksek",
     "TUPRS rafineri marjları toparlanma sinyali veriyor bilanço tarafı destekleyici olabilir",
@@ -699,7 +699,7 @@ negatif_yorumlar = [
     "EREGL global resesyon ihtimalinden olumsuz etkilenebilir",
     "ARCLK Avrupa pazarındaki daralma risk oluşturuyor",
     "SISE global talep düşerse bilanço baskılanır",
-    "FROTO yüksek beklenti nedeniyle düzeltmeye açık duruyor"
+    "FROTO yüksek beklenti nedeniyle düzeltmeye açık duruyor",
     "THYAO yükseliş denemeleri zayıf kalıyor satış baskısı hissediliyor",
     "ASELS beklenti çok yüksek en ufak negatif haberde sert geri çekilebilir",
     "TUPRS marj daralması sürerse temettü hikayesi zayıflar",

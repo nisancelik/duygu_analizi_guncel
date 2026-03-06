@@ -62,7 +62,7 @@ for yorum, gercek in test_yorumlar:
 
 kelime_dogru_sayisi = sum(1 for s in sonuclar if s['kelime'] == s['gercek'])
 berturk_dogru_sayisi = sum (1 for s in sonuclar if s ['berturk'] ==s['gercek'])
-hibrit_dogru_sayisi = sum (1 for s in sonuclar if s['kelime'] == s ['gercek'])
+hibrit_dogru_sayisi = sum(1 for s in sonuclar if s['hibrit'] == s['gercek'])
 
 toplam =len(sonuclar)
 
